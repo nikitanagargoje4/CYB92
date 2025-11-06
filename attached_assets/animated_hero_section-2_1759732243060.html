@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybaem Tech - Animated Hero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, rgba(0, 40, 80, 0.3) 0%, rgba(0, 0, 0, 1) 70%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animated background grid */
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            background-image: 
+                linear-gradient(rgba(0, 150, 255, 0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 150, 255, 0.4) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(0, 150, 255, 0.9);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            box-shadow: 0 0 6px rgba(0, 150, 255, 0.6);
+        }
+
+        .particle:nth-child(odd) {
+            background: rgba(0, 200, 255, 0.8);
+            animation-delay: -2s;
+            box-shadow: 0 0 8px rgba(0, 200, 255, 0.5);
+        }
+
+        .particle:nth-child(3n) {
+            background: rgba(255, 255, 255, 0.7);
+            animation-delay: -5s;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-10px) rotate(180deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Geometric shapes */
+        .geometric-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .geo-shape {
+            position: absolute;
+            border: 2px solid rgba(0, 150, 255, 0.8);
+            background: rgba(0, 150, 255, 0.1);
+            animation: rotate 30s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 150, 255, 0.3);
+        }
+
+        .geo-shape:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .geo-shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -10s;
+            animation-direction: reverse;
+        }
+
+        .geo-shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 15%;
+            right: 25%;
+            animation-delay: -20s;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Main content container */
+        .content {
+            text-align: center;
+            z-index: 10;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+
+        /* Main heading animation */
+        .main-heading {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 0;
+            overflow: hidden;
+        }
+
+        .main-heading .line {
+            display: block;
+            position: relative;
+        }
+
+        .main-heading .line:first-child {
+            color: #ffffff;
+            animation: slideInFromLeft 1.5s ease-out 0.5s both;
+        }
+
+        .main-heading .line:last-child {
+            background: linear-gradient(45deg, #0096ff, #00d4ff, #0096ff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInFromRight 1.5s ease-out 1s both, gradientShift 3s ease-in-out 2s infinite;
+        }
+
+        @keyframes slideInFromLeft {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromRight {
+            0% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Subtitle styling */
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #ffffff;
+            margin: 2rem 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.5s both;
+        }
+
+        .description {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin: 1.5rem 0 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2s both;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* CTA Button */
+        .cta-button {
+            position: relative;
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #0096ff, #00d4ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2.5s both;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 150, 255, 0.4);
+        }
+
+        .cta-button::after {
+            content: '→';
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Animated directional arrows */
+        .arrow-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 400px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .arrow-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .arrow {
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0096ff, #0096ff, transparent);
+            transform-origin: center;
+            opacity: 0.8;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid #0096ff;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        /* Top arrow moving right */
+        .arrow-1 {
+            top: 20%;
+            animation: moveRight 4s ease-in-out infinite;
+        }
+
+        /* Right arrow moving down */
+        .arrow-2 {
+            right: 10%;
+            top: 40%;
+            transform: rotate(90deg);
+            animation: moveDown 4s ease-in-out infinite 1s;
+        }
+
+        /* Bottom arrow moving left */
+        .arrow-3 {
+            bottom: 15%;
+            transform: rotate(180deg);
+            animation: moveLeft 4s ease-in-out infinite 2s;
+        }
+
+        /* Left arrow moving up */
+        .arrow-4 {
+            left: 5%;
+            bottom: 35%;
+            transform: rotate(270deg);
+            animation: moveUp 4s ease-in-out infinite 3s;
+        }
+
+        @keyframes moveRight {
+            0% { left: 10%; opacity: 0; }
+            25% { opacity: 1; }
+            50% { left: 60%; opacity: 1; }
+            75% { opacity: 0.5; }
+            100% { left: 85%; opacity: 0; }
+        }
+
+        @keyframes moveDown {
+            0% { top: 15%; opacity: 0; }
+            25% { opacity: 1; }
+            50% { top: 50%; opacity: 1; }
+            75% { opacity: 0.5; }
+            100% { top: 70%; opacity: 0; }
+        }
+
+        @keyframes moveLeft {
+            0% { right: 5%; opacity: 0; }
+            25% { opacity: 1; }
+            50% { right: 50%; opacity: 1; }
+            75% { opacity: 0.5; }
+            100% { right: 80%; opacity: 0; }
+        }
+
+        @keyframes moveUp {
+            0% { bottom: 10%; opacity: 0; }
+            25% { opacity: 1; }
+            50% { bottom: 45%; opacity: 1; }
+            75% { opacity: 0.5; }
+            100% { bottom: 70%; opacity: 0; }
+        }
+
+        /* Logo styling and animations */
+        .logo-container {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            z-index: 20;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: logoSlideIn 1.2s ease-out 0.8s both;
+        }
+
+        .logo {
+            width: 180px;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(0, 150, 255, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(0, 150, 255, 0.5));
+        }
+
+        @keyframes logoSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Floating logo variant for background decoration */
+        .floating-logo {
+            position: absolute;
+            top: 15%;
+            right: 8%;
+            width: 120px;
+            opacity: 0.08;
+            z-index: 1;
+            animation: floatSlow 20s ease-in-out infinite, fadeInSlow 2s ease-out 4s both;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        @keyframes fadeInSlow {
+            0% { opacity: 0; }
+            100% { opacity: 0.08; }
+        }
+        .pulse-circle {
+            position: absolute;
+            bottom: 20%;
+            left: 15%;
+            width: 120px;
+            height: 120px;
+            border: 3px solid rgba(0, 150, 255, 0.7);
+            background: rgba(0, 150, 255, 0.05);
+            border-radius: 50%;
+            opacity: 0;
+            animation: pulseEffect 3s ease-in-out 3s infinite;
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.4);
+        }
+
+        @keyframes pulseEffect {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        /* Glitch effect for text */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch-1 2s infinite;
+            color: #ff0040;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-2 2s infinite;
+            color: #00ff80;
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% {
+                transform: translate(0);
+            }
+            15%, 49% {
+                transform: translate(-2px, 2px);
+            }
+        }
+
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% {
+                transform: translate(0);
+            }
+            21%, 62% {
+                transform: translate(2px, -2px);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .main-heading {
+                font-size: clamp(2rem, 12vw, 4rem);
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+                margin: 1rem 0 2rem;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <!-- Logo in top-left corner -->
+        <div class="logo-container">
+            <div class="logo">
+                <svg class="logo-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cybaem part with gradient -->
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="50%" style="stop-color:#0096ff"/>
+                            <stop offset="100%" style="stop-color:#0066cc"/>
+                        </linearGradient>
+                        <linearGradient id="leafGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00ff88"/>
+                            <stop offset="100%" style="stop-color:#0096ff"/>
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Decorative leaf/organic shape -->
+                    <path d="M30 60 Q50 20 80 40 Q90 50 85 70 Q70 90 50 85 Q25 80 30 60 Z" fill="url(#leafGradient)" opacity="0.9"/>
+                    
+                    <!-- Cybaem text -->
+                    <text x="90" y="90" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="url(#logoGradient)">cybaem</text>
+                    
+                    <!-- tech text -->
+                    <text x="210" y="140" font-family="Arial, sans-serif" font-size="42" font-weight="300" fill="#333333">tech</text>
+                    
+                    <!-- Beyond Limits tagline -->
+                    <text x="210" y="165" font-family="Arial, sans-serif" font-size="14" font-weight="300" fill="#888888">Beyond Limits</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Floating background logo -->
+        <div class="floating-logo">
+            <svg class="logo-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 60 Q50 20 80 40 Q90 50 85 70 Q70 90 50 85 Q25 80 30 60 Z" fill="rgba(0, 150, 255, 0.1)"/>
+                <text x="90" y="90" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="rgba(0, 150, 255, 0.1)">cybaem</text>
+                <text x="210" y="140" font-family="Arial, sans-serif" font-size="42" font-weight="300" fill="rgba(100, 100, 100, 0.1)">tech</text>
+            </svg>
+        </div>
+        
+        <!-- Animated background grid -->
+        <div class="grid-bg"></div>
+        
+        <!-- Floating particles -->
+        <div class="particles" id="particles"></div>
+        
+        <!-- Geometric shapes -->
+        <div class="geometric-bg">
+            <div class="geo-shape"></div>
+            <div class="geo-shape"></div>
+            <div class="geo-shape"></div>
+        </div>
+        
+        <!-- Animated directional arrows -->
+        <div class="arrow-container">
+            <div class="arrow arrow-1"></div>
+            <div class="arrow arrow-2"></div>
+            <div class="arrow arrow-3"></div>
+            <div class="arrow arrow-4"></div>
+        </div>
+        
+        <!-- Pulsing circle decoration -->
+        <div class="pulse-circle"></div>
+        
+        <!-- Main content -->
+        <div class="content">
+            <h1 class="main-heading">
+                <span class="line">Innovate. Secure.</span>
+                <span class="line glitch" data-text="Scale">Scale!</span>
+            </h1>
+            
+            <p class="subtitle">IT Solutions | Cloud | Digital Marketing | Cybersecurity | Managed IT</p>
+            
+            <p class="description">
+                Your Trusted Technology Partner for IT Infrastructure, Cloud Services, Cybersecurity, and Digital Marketing<br>
+                 — Globally!
+            </p>
+            
+            <a href="#" class="cta-button">Get Free Consultation</a>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Mouse movement parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.geo-shape');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (mouseX - 0.5) * speed * 20;
+                const y = (mouseY - 0.5) * speed * 20;
+                shape.style.transform = `translate(${x}px, ${y}px) rotate(${shape.style.transform.match(/rotate\(([^)]+)\)/)?.[1] || '0deg'})`;
+            });
+        });
+
+        // Add loading animation trigger
+        window.addEventListener('load', () => {
+            createParticles();
+            document.body.classList.add('loaded');
+        });
+
+        // Glitch effect trigger on hover
+        const glitchElement = document.querySelector('.glitch');
+        let glitchTimeout;
+        
+        document.addEventListener('mouseenter', () => {
+            if (glitchTimeout) clearTimeout(glitchTimeout);
+            glitchTimeout = setTimeout(() => {
+                glitchElement.style.animation = 'none';
+                setTimeout(() => {
+                    glitchElement.style.animation = '';
+                }, 50);
+            }, Math.random() * 5000 + 2000);
+        });
+    </script>
+</body>
+</html>

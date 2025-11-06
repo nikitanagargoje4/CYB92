@@ -1,0 +1,70 @@
+Search Engine Optimization (SEO)
+Higher rankings, steady organic leads, lower CAC
+
+Keyword & intent research, technical SEO, on-page optimization, internal links, schema markup, local SEO (GMB), link earning, content hubs, Core Web Vitals optimization.
+
+Deliverables:
+
+Audit, 3–6-mo roadmap, page briefs, content calendar, monthly reports.
+
+Learn more
+Social Media Marketing & Management
+Awareness, engagement, assisted conversions
+
+Content strategy, editorial calendar, creatives/reels production, community management, influencer collaborations, social listening, UTM tracking.
+
+Deliverables:
+
+12–20 posts/month, captions/hashtags, community replies, monthly insights.
+
+Learn more
+Pay-Per-Click (PPC) & Google Ads
+Immediate, qualified traffic and measurable ROAS
+
+Search campaigns, Performance Max, Display ads, Remarketing, YouTube advertising, call-only campaigns; negative keyword strategy; landing-page CRO.
+
+Deliverables:
+
+Account build/restructure, A/B tests, weekly optimizations, live dashboards.
+
+Learn more
+Content Marketing & Copywriting
+Authority, organic demand capture, improved conversion
+
+Topic clusters, blog posts, comprehensive guides, case studies, lead magnets, website & ad copy, video scripts.
+
+Deliverables:
+
+Editorial calendar, brand voice guidelines, on-page SEO, compelling CTAs.
+
+Learn more
+Email Marketing Campaigns & Automation
+Nurture → pipeline → revenue
+
+List growth tactics, audience segmentation, drip/journey flows, cart & churn recovery, deliverability optimization, UTM + revenue attribution.
+
+Deliverables:
+
+Automated flows (welcome, nurture, win-back), monthly campaigns, performance reports.
+
+Learn more
+Branding & Online Reputation Management (ORM)
+Consistent brand identity, trust building, higher conversion
+
+Brand messaging development, visual system design, review generation, issue handling, listings cleanup, PR mentions.
+
+Deliverables:
+
+Brand kit, response playbooks, review cadence, sentiment reporting.
+
+Learn more
+Website Analytics & Reporting
+Single source of truth for performance
+
+GA4/Tag Manager setup, event schema configuration, conversion funnels, dashboards (Looker/Data Studio), MMM insights, LTV/CAC analysis.
+
+Deliverables:
+
+Tracking documentation, custom dashboards, monthly insights & experiments.
+
+Learn more

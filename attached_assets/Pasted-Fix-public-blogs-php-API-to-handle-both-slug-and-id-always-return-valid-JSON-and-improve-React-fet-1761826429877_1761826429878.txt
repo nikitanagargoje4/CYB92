@@ -1,0 +1,58 @@
+Fix public-blogs.php API to handle both slug and id, always return valid JSON, and improve React fetch handling
+
+Description / Prompt:
+My current PHP backend for serving blog post details expects a string "slug" in the query string but the frontend sometimes passes a numeric ID (e.g., ?slug=8). When this happens, the backend returns an empty or malformed JSON response, causing a 500 error and making the frontend crash with a JSON parsing error.
+
+I need the following:
+
+Update public-blogs.php (Backend):
+
+Allow the endpoint to handle both a numeric id (e.g., ?id=8) and a string slug (e.g., ?slug=some-title).
+
+Always return valid JSON, even if:
+
+No post is found (e.g., { "success": false, "error": "Not found" })
+
+There is an internal/database/fetch error ({ "success": false, "error": "Error message" })
+
+Wrap any database/query code in try/catch to avoid 500 errors and always send a JSON error message.
+
+Update React fetch code (Frontend):
+
+Modify the fetch code to handle the new backend and also parse responses safely.
+
+Make sure the frontend does not crash on empty/invalid JSON.
+
+Example:
+
+js
+async function fetchBlog(slugOrId) {
+  try {
+    const res = await fetch(`${API_URL}/public-blogs.php?${Number.isInteger(slugOrId) ? "id" : "slug"}=${slugOrId}`);
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      data = { success: false, error: "Invalid JSON response" };
+    }
+    if (!res.ok || !data.success) throw new Error(data.error || "Fetch failed");
+    return data;
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+Analysis:
+
+Explain why using ?slug=8 causes a 500 error.
+
+Recommend if the API should use id or slug as preferred input.
+
+Deliverables:
+
+A production-ready public-blogs.php that works with both id and slug and returns valid JSON for every request.
+
+A robust React fetch example that does not crash on backend errors or invalid JSON.
+
+A summary of why the bug occurred and any best-practice suggestion about using id vs slug.
+
